@@ -7,9 +7,12 @@ export class UserPermissions {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => User, (user) => user.permissions)
+  @ManyToOne(() => User, (user) => user.permissions, { onDelete: 'CASCADE' })
   user: User;
 
-  @ManyToOne(() => Permission, (permission) => permission.id)
+  @ManyToOne(() => Permission, (permission) => permission.id, {
+    eager: true,
+    onDelete: 'CASCADE',
+  })
   permission: Permission;
 }

@@ -13,5 +13,6 @@ import { UserPermissions } from './entities/user-permissions.entity';
   ],
   controllers: [UsersController],
   providers: [UsersService],
+  exports: [UsersService],
 })
 export class UsersModule {}
