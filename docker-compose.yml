@@ -1,22 +1,22 @@
 version: '3.8'
 
 services:
-  nest-app:
-    container_name: users-backend-app
-    image: users-backend-app:latest
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
-    environment:
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_USER=nestuser
-      - DB_PASS=nestpass
-      - DB_NAME=nestdb
-    depends_on:
-      - postgres
+  # nest-app:
+  #   container_name: users-backend-app
+  #   image: users-backend-app:latest
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - DB_HOST=postgres
+  #     - DB_PORT=5432
+  #     - DB_USER=nestuser
+  #     - DB_PASS=nestpass
+  #     - DB_NAME=nestdb
+  #   depends_on:
+  #     - postgres
 
   postgres:
     image: postgres:15
@@ -30,5 +30,15 @@ services:
     volumes:
       - users_postgres_data:/var/lib/postgresql/data
 
+  users-pgadmin:
+    image: dpage/pgadmin4
+    container_name: users-pgadmin
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    depends_on:
+      - postgres
 volumes:
   users_postgres_data:

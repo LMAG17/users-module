@@ -36,8 +36,8 @@ export class UsersService {
       );
     }
     if (
-      createUserDto.company !== currentUser.company &&
-      currentUser.company !== WYTECH_COMPANY
+      createUserDto.company.id !== currentUser.company.id &&
+      currentUser.company.name !== WYTECH_COMPANY
     ) {
       throw new BadRequestException(
         'You can only create users for your own company',
@@ -49,21 +49,21 @@ export class UsersService {
   }
 
   findAll(currentUser: User) {
-    if (!currentUser) {
-      throw new BadRequestException(
-        'Only authenticated users can view all users',
-      );
-    } else {
-      return this.userRepository.find({
-        where: {
-          company:
-            currentUser.company === WYTECH_COMPANY
-              ? undefined
-              : currentUser.company,
-        },
-        relations: ['permissions', 'permissions.permission'],
-      });
-    }
+    // if (!currentUser) {
+    //   throw new BadRequestException(
+    //     'Only authenticated users can view all users',
+    //   );
+    // } else {
+    return this.userRepository.find({
+      // where: {
+      //   company:
+      //     currentUser.company.name === WYTECH_COMPANY
+      //       ? undefined
+      //       : currentUser.company,
+      // },
+      relations: ['permissions', 'permissions.permission', 'company'],
+    });
+    // }
   }
 
   findOneById(id: number) {
@@ -81,7 +81,7 @@ export class UsersService {
       where: {
         id,
         company:
-          currentUser.company === WYTECH_COMPANY
+          currentUser.company.name === WYTECH_COMPANY
             ? undefined
             : currentUser.company,
       },
@@ -163,7 +163,7 @@ export class UsersService {
 
     if (
       user.company !== currentUser.company &&
-      currentUser.company !== WYTECH_COMPANY
+      currentUser.company.name !== WYTECH_COMPANY
     ) {
       throw new BadRequestException(
         'You can only assign permissions to users in your own company',
@@ -223,7 +223,7 @@ export class UsersService {
 
     if (
       user.company !== currentUser.company &&
-      currentUser.company !== WYTECH_COMPANY
+      currentUser.company.name !== WYTECH_COMPANY
     ) {
       throw new BadRequestException(
         'You can only assign permissions to users in your own company',

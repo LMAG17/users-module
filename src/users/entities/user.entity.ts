@@ -3,11 +3,13 @@ import {
   BeforeUpdate,
   Column,
   Entity,
+  ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { UserPermissions } from './user-permissions.entity';
 import * as bcrypt from 'bcrypt';
+import { Company } from 'src/companies/entities/company.entity';
 
 @Entity()
 export class User {
@@ -35,8 +37,8 @@ export class User {
   @Column()
   phoneNumber: string;
 
-  @Column()
-  company: string;
+  @ManyToOne(() => Company, (company) => company.users)
+  company: Company;
 
   @Column()
   position: string;

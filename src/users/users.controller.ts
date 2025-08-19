@@ -18,8 +18,8 @@ import { User } from './entities/user.entity';
 import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
 import { ApiBearerAuth } from '@nestjs/swagger';
 
-@ApiBearerAuth('jwt')
-@UseGuards(JwtAuthGuard)
+// @ApiBearerAuth('jwt')
+// @UseGuards(JwtAuthGuard)
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
