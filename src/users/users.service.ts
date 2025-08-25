@@ -49,21 +49,21 @@ export class UsersService {
   }
 
   findAll(currentUser: User) {
-    // if (!currentUser) {
-    //   throw new BadRequestException(
-    //     'Only authenticated users can view all users',
-    //   );
-    // } else {
-    return this.userRepository.find({
-      // where: {
-      //   company:
-      //     currentUser.company.name === WYTECH_COMPANY
-      //       ? undefined
-      //       : currentUser.company,
-      // },
-      relations: ['permissions', 'permissions.permission', 'company'],
-    });
-    // }
+    if (!currentUser) {
+      throw new BadRequestException(
+        'Only authenticated users can view all users',
+      );
+    } else {
+      return this.userRepository.find({
+        where: {
+          company:
+            currentUser.company.name === WYTECH_COMPANY
+              ? undefined
+              : currentUser.company,
+        },
+        relations: ['permissions', 'permissions.permission', 'company'],
+      });
+    }
   }
 
   findOneById(id: number) {

@@ -8,6 +8,6 @@ import { Permission } from './entities/permission.entity';
   imports: [TypeOrmModule.forFeature([Permission])],
   controllers: [PermissionsController],
   providers: [PermissionsService],
-  exports: [PermissionsService], // Exporting PermissionsService for use in other modules
+  exports: [PermissionsService],
 })
 export class PermissionsModule {}

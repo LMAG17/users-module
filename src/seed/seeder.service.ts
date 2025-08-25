@@ -1,10 +1,9 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { User } from '../users/entities/user.entity';
-import { Company } from '../companies/entities/company.entity';
-import * as bcrypt from 'bcrypt';
 import { Permission } from 'src/permissions/entities/permission.entity';
+import { Repository } from 'typeorm';
+import { Company } from '../companies/entities/company.entity';
+import { User } from '../users/entities/user.entity';
 
 @Injectable()
 export class SeederService implements OnApplicationBootstrap {
@@ -44,13 +43,11 @@ export class SeederService implements OnApplicationBootstrap {
     });
     if (!user) {
       const allPermissions = await this.permissionRepo.find();
-      const salt = await bcrypt.genSalt(10);
-      const password = await bcrypt.hash('admin123', salt);
 
       user = this.userRepo.create({
         name: 'Admin',
         email: 'admin@wytech.com',
-        password: password,
+        password: 'admin123',
         phoneNumber: '000000000',
         company,
         position: 'Administrador',
