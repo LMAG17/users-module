@@ -35,8 +35,9 @@ export class UsersService {
         'You do not have permission to create new users',
       );
     }
+
     if (
-      createUserDto.company.id !== currentUser.company.id &&
+      createUserDto.company !== currentUser.company.id &&
       currentUser.company.name !== WYTECH_COMPANY
     ) {
       throw new BadRequestException(
@@ -44,7 +45,10 @@ export class UsersService {
       );
     }
 
-    const user = this.userRepository.create(createUserDto);
+    const user = this.userRepository.create({
+      ...createUserDto,
+      company: { id: createUserDto.company },
+    });
     return this.userRepository.save(user);
   }
 
@@ -69,7 +73,7 @@ export class UsersService {
   findOneById(id: number) {
     return this.userRepository.findOne({
       where: { id },
-      relations: ['permissions', 'permissions.permission'],
+      relations: ['permissions', 'permissions.permission', 'company'],
     });
   }
 
@@ -112,7 +116,10 @@ export class UsersService {
       );
     }
 
-    return this.userRepository.update(id, updateUserDto);
+    return this.userRepository.update(id, {
+      ...updateUserDto,
+      company: { id: currentUser.company.id },
+    });
   }
 
   remove(id: number, currentUser: User) {
@@ -132,7 +139,7 @@ export class UsersService {
   async findByEmail(email: string) {
     return this.userRepository.findOne({
       where: { email },
-      relations: ['permissions', 'permissions.permission'],
+      relations: ['permissions', 'permissions.permission', 'company'],
     });
   }
 

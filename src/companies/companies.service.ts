@@ -1,8 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateCompanyDto } from './dto/create-company.dto';
 import { Company } from './entities/company.entity';
+import { User } from 'src/users/entities/user.entity';
+import { WYTECH_COMPANY } from 'src/constants';
 
 @Injectable()
 export class CompaniesService {
@@ -10,7 +12,15 @@ export class CompaniesService {
     @InjectRepository(Company)
     private readonly companiesRepository: Repository<Company>,
   ) {}
-  create(createCompanyDto: CreateCompanyDto) {
+  create(createCompanyDto: CreateCompanyDto, currentUser: User) {
+    if (
+      !currentUser.permissions.some(
+        (p) => p.permission.name === 'write-company',
+      ) ||
+      currentUser.company.name !== WYTECH_COMPANY
+    ) {
+      throw new UnauthorizedException('No permission to create company');
+    }
     const company = this.companiesRepository.create(createCompanyDto);
     return this.companiesRepository.save(company);
   }
@@ -20,7 +30,10 @@ export class CompaniesService {
   }
 
   findOne(id: number) {
-    return this.companiesRepository.findOne({ where: { id }, relations: ['users'] });
+    return this.companiesRepository.findOne({
+      where: { id },
+      relations: ['users'],
+    });
   }
 
   remove(id: number) {

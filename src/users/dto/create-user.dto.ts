@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString } from 'class-validator';
-import { Company } from 'src/companies/entities/company.entity';
+import { IsNumber, IsString } from 'class-validator';
 
 export class CreateUserDto {
   @ApiProperty({
@@ -35,8 +34,8 @@ export class CreateUserDto {
     description: 'The company of the user',
     example: 'Tech Corp',
   })
-  @IsString()
-  company: Company;
+  @IsNumber()
+  company: number;
 
   @ApiProperty({
     description: 'The position of the user',

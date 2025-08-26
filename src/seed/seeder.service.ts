@@ -4,6 +4,7 @@ import { Permission } from 'src/permissions/entities/permission.entity';
 import { Repository } from 'typeorm';
 import { Company } from '../companies/entities/company.entity';
 import { User } from '../users/entities/user.entity';
+import { WYTECH_COMPANY } from 'src/constants';
 
 @Injectable()
 export class SeederService implements OnApplicationBootstrap {
@@ -16,10 +17,10 @@ export class SeederService implements OnApplicationBootstrap {
 
   async onApplicationBootstrap() {
     let company = await this.companyRepo.findOne({
-      where: { name: 'Wytech' },
+      where: { name: WYTECH_COMPANY },
     });
     if (!company) {
-      company = this.companyRepo.create({ name: 'Wytech' });
+      company = this.companyRepo.create({ name: WYTECH_COMPANY });
       await this.companyRepo.save(company);
     }
 
@@ -27,6 +28,7 @@ export class SeederService implements OnApplicationBootstrap {
       'read',
       'write',
       'delete',
+      'write-company',
     ] as Permission['name'][];
     for (const permName of defaultPermissions) {
       let perm = await this.permissionRepo.findOne({

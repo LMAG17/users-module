@@ -7,8 +7,8 @@ export class Permission {
 
   @Column({
     type: 'enum',
-    enum: ['read', 'write', 'delete'],
+    enum: ['read', 'write', 'delete', 'write-company'],
     nullable: true,
   })
-  name: 'read' | 'write' | 'delete';
+  name: 'read' | 'write' | 'delete' | 'write-company';
 }
