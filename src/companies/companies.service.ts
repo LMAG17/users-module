@@ -12,6 +12,7 @@ export class CompaniesService {
     @InjectRepository(Company)
     private readonly companiesRepository: Repository<Company>,
   ) {}
+
   create(createCompanyDto: CreateCompanyDto, currentUser: User) {
     if (
       !currentUser.permissions.some(
@@ -25,8 +26,17 @@ export class CompaniesService {
     return this.companiesRepository.save(company);
   }
 
-  findAll() {
-    return this.companiesRepository.find({ relations: ['users'] });
+  findAll(currentUser: User) {
+    if (!currentUser.permissions.some((p) => p.permission.name === 'read')) {
+      throw new UnauthorizedException('No permission to read companies');
+    } else if (currentUser.company.name === WYTECH_COMPANY) {
+      return this.companiesRepository.find({ relations: ['users'] });
+    } else {
+      return this.companiesRepository.find({
+        relations: ['users'],
+        where: { id: currentUser.company.id },
+      });
+    }
   }
 
   findOne(id: number) {

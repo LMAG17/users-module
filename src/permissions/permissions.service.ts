@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { CreatePermissionDto } from './dto/create-permission.dto';
 import { UpdatePermissionDto } from './dto/update-permission.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Permission } from './entities/permission.entity';
 import { Repository } from 'typeorm';
+import { User } from 'src/users/entities/user.entity';
 
 @Injectable()
 export class PermissionsService {
@@ -12,7 +13,10 @@ export class PermissionsService {
     private readonly permissionsRepository: Repository<Permission>,
   ) {}
 
-  create(createPermissionDto: CreatePermissionDto) {
+  create(createPermissionDto: CreatePermissionDto, currentUser: User) {
+    if (currentUser.company.id !== 1) {
+      throw new UnauthorizedException('No permission to create permission');
+    }
     const permission = this.permissionsRepository.create(createPermissionDto);
     return this.permissionsRepository.save(permission);
   }

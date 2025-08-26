@@ -29,8 +29,8 @@ export class CompaniesController {
   }
 
   @Get()
-  findAll() {
-    return this.companiesService.findAll();
+  findAll(@CurrentUser() currentUser: User) {
+    return this.companiesService.findAll(currentUser);
   }
 
   @Get(':id')

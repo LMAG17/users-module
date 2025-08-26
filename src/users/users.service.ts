@@ -1,7 +1,9 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -149,12 +151,13 @@ export class UsersService {
   ) {
     const user = await this.userRepository.findOne({
       where: { id: assignPermissionDto.id },
+      relations: ['company'],
     });
     if (!user) {
       throw new NotFoundException('User not found');
     }
     if (!currentUser) {
-      throw new BadRequestException(
+      throw new ForbiddenException(
         'Only authenticated users can assign permissions',
       );
     }
@@ -163,16 +166,16 @@ export class UsersService {
       !currentUser.permissions.some((p) => p.permission.name === 'write') &&
       currentUser.id !== assignPermissionDto.id
     ) {
-      throw new BadRequestException(
+      throw new ForbiddenException(
         'You do not have permission to assign permissions to this user',
       );
     }
 
     if (
-      user.company !== currentUser.company &&
+      user.company.id !== currentUser.company.id &&
       currentUser.company.name !== WYTECH_COMPANY
     ) {
-      throw new BadRequestException(
+      throw new ForbiddenException(
         'You can only assign permissions to users in your own company',
       );
     }
@@ -209,12 +212,13 @@ export class UsersService {
   ) {
     const user = await this.userRepository.findOne({
       where: { id: removePermissionDto.id },
+      relations: ['company'],
     });
     if (!user) {
       throw new NotFoundException('User not found');
     }
     if (!currentUser) {
-      throw new BadRequestException(
+      throw new UnauthorizedException(
         'Only authenticated users can assign permissions',
       );
     }
@@ -223,16 +227,16 @@ export class UsersService {
       !currentUser.permissions.some((p) => p.permission.name === 'write') &&
       currentUser.id !== removePermissionDto.id
     ) {
-      throw new BadRequestException(
+      throw new ForbiddenException(
         'You do not have permission to assign permissions to this user',
       );
     }
 
     if (
-      user.company !== currentUser.company &&
+      user.company.id !== currentUser.company.id &&
       currentUser.company.name !== WYTECH_COMPANY
     ) {
-      throw new BadRequestException(
+      throw new ForbiddenException(
         'You can only assign permissions to users in your own company',
       );
     }
